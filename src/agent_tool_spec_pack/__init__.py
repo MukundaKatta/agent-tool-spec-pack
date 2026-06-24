@@ -199,4 +199,37 @@ class ToolSpecPack:
         return json.dumps(self.to_anthropic(), indent=indent)
 
 
-__all__ = ["ToolSpecPack", "ToolSpec", "ParameterSpec", "spec_from_fn"]
+# --- Richer functional API ------------------------------------------------
+#
+# The modules below provide a more capable, signature-driven packer that
+# understands docstrings (Google / reST / numpy), Optional / Union / Literal /
+# Enum / dataclass annotations, and several provider shapes (including the two
+# Bedrock variants). They are re-exported here so callers can simply write
+# `from agent_tool_spec_pack import pack, Format` instead of reaching into
+# submodules. The class-based `ToolSpecPack` registry above remains available
+# for users who prefer a stateful, decorator-driven workflow.
+from agent_tool_spec_pack.docstring_parsers import parse_docstring
+from agent_tool_spec_pack.pack import pack, pack_inspect, pack_many
+from agent_tool_spec_pack.type_mapping import to_schema
+from agent_tool_spec_pack.types import (
+    Format,
+    InspectionResult,
+    ParamInfo,
+)
+
+__all__ = [
+    # Class-based registry API.
+    "ToolSpecPack",
+    "ToolSpec",
+    "ParameterSpec",
+    "spec_from_fn",
+    # Functional, signature-driven API.
+    "pack",
+    "pack_many",
+    "pack_inspect",
+    "parse_docstring",
+    "to_schema",
+    "Format",
+    "InspectionResult",
+    "ParamInfo",
+]

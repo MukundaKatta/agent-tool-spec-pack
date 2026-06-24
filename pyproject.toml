@@ -15,7 +15,40 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/MukundaKatta/agent-tool-spec-pack"
+Repository = "https://github.com/MukundaKatta/agent-tool-spec-pack"
+Issues = "https://github.com/MukundaKatta/agent-tool-spec-pack/issues"
+
+[project.optional-dependencies]
+# Optional tooling used by the pytest-based developer workflow and CI lint job.
+# The core library and its unittest suite need none of this — the test suite
+# also runs under the standard library with `python -m unittest`.
+dev = [
+    "pytest>=7",
+    "ruff>=0.1",
 ]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+# Ship the PEP 561 marker so type checkers treat the installed package as typed.
+agent_tool_spec_pack = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# Ruff's default rule set (pyflakes `F` plus the `E4`/`E7`/`E9` pycodestyle
+# subset). E501 (line length) is intentionally left off, matching the existing
+# code which carries a few long lines with explicit `# noqa: E501` markers.
+extend-select = []
